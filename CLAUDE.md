@@ -33,6 +33,7 @@ cd web && npx tsc -b && npm run build          # type check, build, prerender
 - Name and address: Taisaku on taisaku.duskbird.com, the default in seo.ts and prerender.mjs (SITE_URL / VITE_SITE_URL override it after a domain move). Don't put "Tekken" in the site name or domain; "Tekken 8" in page titles is fine. Don't copy official logos, fonts or art, or make it look official.
 - The site's public contact address is notes@duskbird.com (CONTACT_EMAIL in seo.ts). Never put the user's personal email anywhere public.
 - Commit and push only when asked. Repo: github.com/egranato/Taisaku (public, CC0), branch main. Before committing, check nothing private is staged (okizeme, notes, Applay ladders, portraits, CLAUDE.local.md).
+- Deploys are manual: `cd web && npm run deploy` from the user's machine. No deploy-on-push: GitHub can't build the full site because the data, portraits and Applay files aren't in the repo, and a partial deploy would replace the live site.
 - The user's game knowledge beats the frame data. When they correct a punish, step or note, put it in curated data, keep their wording close, and don't guess directions or punishes they didn't give.
 - Wording: say what a note means from the reader's side and avoid ambiguity ("still works if they recover crouching", not "when").
 - Labels for unchecked data: "generated, unchecked" (ladder fill from frame data), "suggested" (grounded punish guesses), "Applay" (source of specific answers).
