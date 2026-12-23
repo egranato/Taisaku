@@ -1,0 +1,53 @@
+{
+ "yoshimitsu": {
+  "1+4": {
+   "caveat": "Tiny hitbox: can whiff even when the frames say it interrupts"
+  },
+  "NSS.1+4": {
+   "caveat": "Tiny hitbox: can whiff even when the frames say it interrupts"
+  }
+ },
+ "lili": {
+  "df+3+4": {
+   "tip": "Mix-up, not a punish: frames depend on range, and her BT.2 power crush armors before it comes out, so it beats your attack (even Yoshimitsu df2). Block or sidewalk right; if she doesn't do it, you've just given up your turn."
+  }
+ },
+ "paul": {
+  "f,F+4": {
+   "step": {
+    "dir": "right",
+    "note": "even a tiny step makes it whiff"
+   }
+  }
+ },
+ "heihachi": {
+  "uf+3,4": {
+   "step": {
+    "dir": "right",
+    "hit": 1,
+    "note": "even a tiny step makes it whiff; the 4 only comes out if the uf3 hits or is blocked"
+   }
+  },
+  "uf+3": {
+   "step": {
+    "dir": "right",
+    "note": "even a tiny step makes it whiff"
+   }
+  }
+ },
+ "bryan": {
+  "b+1": {
+   "step": {
+    "dir": "right"
+   }
+  }
+ },
+ "dragunov": {
+  "f,f,F+2": {
+   "step": {
+    "dir": "right",
+    "note": "tight window; left technically works too but is even tighter"
+   }
+  }
+ }
+}

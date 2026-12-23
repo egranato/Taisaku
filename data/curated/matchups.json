@@ -1,0 +1,12 @@
+{
+ "shaheen": {
+  "kazuya-db12": {
+   "text": "no reliable punish: the last hit high crushes and its pushback makes Shaheen's mids whiff, even b+3+4",
+   "ladder": false
+  }
+ },
+ "yoshimitsu": {
+  "king-db4": "f+1+2 (crouch cancel, i20; hard for them to get up in time) ― ub+1+2 (no crouch cancel needed) ― hFC.df+4 (no crouch cancel needed; probably works, untested)",
+  "slide": "ws+4 or NSS.1+4 float ― ws+1 also floats, but no known follow-up"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "_about": "Opponent moves that need a specific answer, per main, in matchups.json, mapped to Wavu moves. Add new ones by hand. char '*' = every character (generic move, no move page); hit = the answer applies to that hit.",
+ "kazuya-db12": {
+  "char": "kazuya",
+  "move": "db+1,2"
+ },
+ "king-db4": {
+  "char": "king",
+  "move": "db+4"
+ },
+ "slide": {
+  "char": "*",
+  "move": "WR.4",
+  "title": "Running slide"
+ }
+}

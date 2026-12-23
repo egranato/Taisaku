@@ -1,0 +1,217 @@
+{
+ "shaheen": {
+  "standing": [
+   {
+    "move": "2,3",
+    "note": "into SNK mix"
+   },
+   {
+    "move": "f+2,3"
+   },
+   {
+    "move": "db+2,1",
+    "note": "wallsplats behind them and gives heat"
+   },
+   {
+    "move": "f,b+2",
+    "frames": 13,
+    "note": "i13 with a perfect input; i14 is easier (e.g. off the charged u+2 guard break)"
+   },
+   {
+    "move": "uf+4",
+    "launch": true
+   },
+   {
+    "move": "df+2",
+    "launch": true
+   },
+   {
+    "move": "4,1"
+   },
+   {
+    "move": "df+4,3",
+    "note": "wallsplats to the left"
+   },
+   {
+    "move": "b+2",
+    "note": "deletes gray health"
+   },
+   {
+    "move": "b+3+4",
+    "note": "long range"
+   }
+  ],
+  "crouching": [
+   {
+    "move": "db+1",
+    "note": "crouch jab"
+   },
+   {
+    "move": "ws4"
+   },
+   {
+    "move": "ws3,3"
+   },
+   {
+    "move": "uf+4",
+    "launch": true,
+    "note": "works out of crouch"
+   },
+   {
+    "move": "ws2",
+    "launch": true
+   }
+  ]
+ },
+ "armor-king": {
+  "standing": [
+   {
+    "move": "2,1"
+   },
+   {
+    "move": "b+1,2"
+   },
+   {
+    "move": "db+2,3"
+   },
+   {
+    "move": "f,n,d,df+2",
+    "frames": 14,
+    "launch": true,
+    "note": "Dark Upper; i11 electric, i14 realistic input"
+   },
+   {
+    "move": "uf+2,1",
+    "launch": true
+   },
+   {
+    "move": "uf+4",
+    "launch": true
+   },
+   {
+    "move": "b+3",
+    "note": "instant screw into a mini combo: pick it for range",
+    "launch": "mini"
+   }
+  ],
+  "crouching": [
+   {
+    "move": "d+1",
+    "note": "crouch jab"
+   },
+   {
+    "move": "ws4"
+   },
+   {
+    "move": "ws3,1"
+   },
+   {
+    "move": "ws1",
+    "launch": true
+   }
+  ]
+ },
+ "claudio": {
+  "standing": [
+   {
+    "move": "1,2"
+   },
+   {
+    "move": "f+2,2"
+   },
+   {
+    "move": "3,2",
+    "note": "generally better than df3,1 here"
+   },
+   {
+    "move": "uf+4",
+    "launch": true
+   },
+   {
+    "move": "df+1,2",
+    "launch": true
+   },
+   {
+    "move": "4,STB.2",
+    "when": "Starburst"
+   }
+  ],
+  "crouching": [
+   {
+    "move": "db+1",
+    "note": "crouch jab"
+   },
+   {
+    "move": "ws4"
+   },
+   {
+    "move": "ws1,1"
+   },
+   {
+    "move": "f,F+2,1+2",
+    "frames": 14,
+    "note": "input as FC df+2,1+2 out of crouch"
+   },
+   {
+    "move": "ws2",
+    "launch": true
+   },
+   {
+    "move": "ws1,STB.2",
+    "when": "Starburst"
+   }
+  ]
+ },
+ "yoshimitsu": {
+  "standing": [
+   {
+    "move": "1,1"
+   },
+   {
+    "move": "2,2"
+   },
+   {
+    "move": "df+1,4",
+    "note": "mid start: still works if they recover crouching"
+   },
+   {
+    "move": "4,4"
+   },
+   {
+    "move": "b+2,2"
+   },
+   {
+    "move": "df+2",
+    "launch": true
+   },
+   {
+    "move": "uf+3",
+    "launch": true
+   },
+   {
+    "move": "f,n,d,df+1",
+    "frames": 18,
+    "launch": true,
+    "note": "Gehosen (CD 1): hard input, good range, very bad if blocked; Yoshi has no delayed hopkick"
+   }
+  ],
+  "crouching": [
+   {
+    "move": "ws4"
+   },
+   {
+    "move": "ws1,2"
+   },
+   {
+    "move": "ws2,1",
+    "note": "except in NSS",
+    "launch": true
+   },
+   {
+    "move": "uf+3",
+    "when": "NSS",
+    "note": "ws2,1 doesn't launch in NSS"
+   }
+  ]
+ }
+}
