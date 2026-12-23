@@ -5,6 +5,10 @@ import { useIndex } from '../hooks'
 import { exportData, exportShare, importData, shareCount, useStore } from '../store'
 import { CONTACT_EMAIL, REPO_URL, SITE_NAME, usePageMeta } from '../seo'
 
+/** Applay's published sheet: credited and linked, never redistributed. */
+const APPLAY_SHEET =
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vTsgbCJNSTKajMNlJvQleJOl0eTiEcV-PbeU0obDg1lsSqmz0lTtcD2k6NzfTPt7Db9Ua2dz1o_34Sv/pubhtml'
+
 export default function Settings() {
   usePageMeta(`Settings | ${SITE_NAME}`)
   const { data: index } = useIndex()
@@ -151,7 +155,11 @@ export default function Settings() {
         <p>
           Frame data comes from <a href="https://wavu.wiki">Wavu Wiki</a> (CC0), snapshot {index?.snapshot}. Counters
           like "duck hit 2" are read from Wavu's notes for each hit. Many punish ladders and answers to specific moves
-          started from Applay's Tekken 8 character sheet.
+          started from{' '}
+          <a href={APPLAY_SHEET} target="_blank" rel="noreferrer">
+            Applay's Tekken 8 character sheet
+          </a>
+          , used here with credit; go there for the original.
         </p>
         <p>
           Everything else is added by hand: which way to step a move and whether you can do it on reaction, which
