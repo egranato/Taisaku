@@ -1,0 +1,14 @@
+{
+  "name": "Taisaku: Tekken 8 Frame Data",
+  "short_name": "Taisaku",
+  "description": "Tekken 8 frame data with what to duck, step, interrupt and punish, from your main's point of view.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0f1f",
+  "theme_color": "#0a0f1f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
