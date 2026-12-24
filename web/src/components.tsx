@@ -208,6 +208,9 @@ export function TopBar() {
             <span className="nav-learn-label">Learn</span> <span className="nav-learn-name">{current.character}</span>
           </Link>
         )}
+        <Link to="/lab" className="icon-button" title="Your lab list" aria-label="Your lab list">
+          <FlaskConical size={18} aria-hidden="true" />
+        </Link>
         <Link to="/settings" className="icon-button" title="Settings" aria-label="Settings">
           <SettingsIcon size={18} aria-hidden="true" />
         </Link>
