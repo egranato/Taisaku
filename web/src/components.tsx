@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ArrowDown,
@@ -599,7 +599,21 @@ export function TodoTags({ m, main, href }: { m: Move; main: Main | null; href: 
 /** Advantage as a badge: plus, neutral-ish, or punishable. */
 function AdvCell({ adv, cls }: { adv?: { text: string; min?: number; flags?: string[] }; cls?: string }) {
   if (!adv?.text) return <span className="muted">—</span>
-  return <span className={`adv adv-${cls ?? 'none'}`}>{adv.text}</span>
+  // Several outcomes ("+29a (+19a) / +17a (+10) / ...") wrap between outcomes, never inside one.
+  const parts = adv.text.split(' / ')
+  return (
+    <span className={`adv adv-${cls ?? 'none'}`}>
+      {parts.map((p, i) => (
+        <Fragment key={i}>
+          {i > 0 && ' '}
+          <span className="adv-part">
+            {p}
+            {i < parts.length - 1 && ' /'}
+          </span>
+        </Fragment>
+      ))}
+    </span>
+  )
 }
 
 function hitClass(adv?: { min?: number; flags?: string[] }) {

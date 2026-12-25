@@ -258,6 +258,8 @@ textarea { width: 100%; resize: vertical; }
 
 /* frame advantage */
 .adv { display: inline-block; padding: 1px 6px; border-radius: 4px; }
+.adv { white-space: normal; }
+.adv-part { white-space: nowrap; }
 .adv-plus { color: var(--plus); background: var(--jade-tint); }
 .adv-neutral, .adv-safe { color: var(--text-2); }
 .adv-unsafe { color: var(--on-ember); background: var(--ember-fill); font-weight: 600; }
