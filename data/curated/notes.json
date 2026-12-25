@@ -49,5 +49,123 @@
     "note": "tight window; left technically works too but is even tighter"
    }
   }
+ },
+ "kuma": {
+  "b+1": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "db+1,2": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "db+1,2*": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "ws1,2": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "ws1,2*": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "uf+3,4,1+2": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "HBS.b+1+2": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "HBS.2": {
+   "punish": {
+    "mids_only": true,
+    "note": "they go into HBS, so high punishes are risky"
+   }
+  },
+  "FDFA.1+2": {
+   "punish": {
+    "mids_only": true,
+    "note": "they go into HBS, so high punishes are risky"
+   }
+  },
+  "FC.df+2,1,1+2,3,1+2,3+4": {
+   "punish": {
+    "mids_only": true,
+    "note": "they go into HBS, so high punishes are risky"
+   }
+  }
+ },
+ "panda": {
+  "b+1": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "db+1,2": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "db+1,2*": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "ws1,2": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "ws1,2*": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "uf+3,4,1+2": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "HBS.b+1+2": {
+   "punish": {
+    "if_stance": "HBS",
+    "note": "they can hold down to go into HBS, so high punishes are risky"
+   }
+  },
+  "HBS.2": {
+   "punish": {
+    "mids_only": true,
+    "note": "they go into HBS, so high punishes are risky"
+   }
+  },
+  "FDFA.1+2": {
+   "punish": {
+    "mids_only": true,
+    "note": "they go into HBS, so high punishes are risky"
+   }
+  }
  }
 }

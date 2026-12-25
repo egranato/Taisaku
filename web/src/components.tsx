@@ -20,7 +20,7 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react'
-import { portraitUrl, type CharSummary, type Move } from './data'
+import { portraitUrl, type CharSummary, type Move, type Punisher } from './data'
 import { useIndex, useMain } from './hooks'
 import {
   answerParts,
@@ -260,6 +260,28 @@ export function WhatToDo({ m, main, all = false }: { m: Move; main: Main | null;
   const counters = all ? usableCounters(m, main) : lastHitCounters(m, main)
   const p = punishFor(m, main)
   const mainSlug = main?.data.slug
+  const renderPicks = (picks: Punisher[]) =>
+    picks.map((b, i) => (
+      <span key={`pick-${i}`} className="pick">
+        {i > 0 && ' · '}
+        {b.slug && mainSlug ? <Link to={moveHref(mainSlug, b)}>{b.move}</Link> : b.move}{' '}
+        <span className="muted">({punisherDetails(b)})</span>
+        {b.note && <span className="pick-note"> {b.note}</span>}
+        <StanceOptions m={main?.data.moves.find((x) => x.slug === b.slug)} names={main?.data.stance_names} compact />
+        {b.source === 'generated' && (
+          <span className="generated" title="Picked from frame data; nobody has checked it yet">
+            {' '}
+            generated, unchecked
+          </span>
+        )}
+        {b.source === 'suggested' && (
+          <span className="generated" title="A best guess from frame data: try it in practice">
+            {' '}
+            suggested
+          </span>
+        )}
+      </span>
+    ))
   const specific = main ? m.matchup?.answers[main.data.slug] : undefined
   const low = all ? lowReaction(m) : undefined
   const brk = throwBreakText(m)
@@ -323,27 +345,14 @@ export function WhatToDo({ m, main, all = false }: { m: Move; main: Main | null;
             ) : p.best ? (
               <>
                 {' → '}
-                {p.picks.map((b, i) => (
-                  <span key={`pick-${i}`} className="pick">
-                    {i > 0 && ' · '}
-                    {b.slug && mainSlug ? <Link to={moveHref(mainSlug, b)}>{b.move}</Link> : b.move}{' '}
-                    <span className="muted">({punisherDetails(b)})</span>
-                    {b.note && <span className="pick-note"> {b.note}</span>}
-                    <StanceOptions m={main.data.moves.find((x) => x.slug === b.slug)} names={main.data.stance_names} compact />
-                    {b.source === 'generated' && (
-                      <span className="generated" title="Picked from frame data; nobody has checked it yet">
-                        {' '}
-                        generated, unchecked
-                      </span>
-                    )}
-                    {b.source === 'suggested' && (
-                      <span className="generated" title="A best guess from frame data: try it in practice">
-                        {' '}
-                        suggested
-                      </span>
-                    )}
-                  </span>
-                ))}
+                {p.ifStance && (
+                  <>
+                    {`if ${p.ifStance.stance} transition: `}
+                    {p.ifStance.picks.length ? renderPicks(p.ifStance.picks) : <span className="muted">no mid fast enough</span>}
+                    {' · otherwise: '}
+                  </>
+                )}
+                {renderPicks(p.picks)}
                 {p.conditional.map((c, i) => (
                   <span key={`when-${i}`} className="conditional">
                     {` · in ${c.when}: `}
@@ -554,6 +563,7 @@ export function TodoTags({ m, main, href }: { m: Move; main: Main | null; href: 
             p.crouching && 'You block it crouching',
             p.grounded && 'They end up on the ground: only moves that hit grounded',
             p.ruleNote ?? (p.midsOnly && 'They recover crouching: mids only'),
+            ...(p.ifStance?.picks ?? []).map((b) => `If ${p.ifStance?.stance} transition: ${b.move} (${punisherDetails(b)})`),
             ...p.picks.map((b) => `${b.move} (${punisherDetails(b)})${b.note ? `: ${b.note}` : ''}`),
             ...p.conditional.map((c) => `In ${c.when}: ${c.move} (${punisherDetails(c)})`),
             p.others.length && `Or ${p.others.map((o) => o.move).join(', ')}`,
@@ -568,15 +578,17 @@ export function TodoTags({ m, main, href }: { m: Move; main: Main | null; href: 
             ) : p.picks.length ? (
               <>
                 {' → '}
-                {p.picks.map((b, i) => (
+                {p.ifStance && !p.ifStance.picks.length && `no mid if ${p.ifStance.stance}, else `}
+                {[...(p.ifStance?.picks ?? []), ...p.picks].map((b, i) => (
                   <span key={i}>
-                    {i > 0 && ' / '}
+                    {i > 0 && (i === p.ifStance?.picks.length ? ', else ' : ' / ')}
                     {b.slug && mainSlug ? <Link to={moveHref(mainSlug, b)}>{b.move}</Link> : b.move}
                     {(b.source === 'generated' || b.source === 'suggested') && (
                       <sup className="unchecked" title={b.source === 'generated' ? 'generated, unchecked' : 'suggested'}>
                         ?
                       </sup>
                     )}
+                    {i + 1 === p.ifStance?.picks.length && ` if ${p.ifStance.stance}`}
                   </span>
                 ))}
               </>

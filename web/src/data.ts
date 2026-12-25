@@ -90,6 +90,9 @@ export interface PunishRule {
   frames?: number
   /** high punishers lose (crouching recovery, stance that ducks highs, power crush…) */
   mids_only?: boolean
+  /** they can choose to go into this stance, which ducks highs: show a mid for
+   *  that case, then the usual punish */
+  if_stance?: string
   note?: string
 }
 
@@ -129,6 +132,9 @@ export interface CharData {
   punishes: {
     standing: Punisher[]
     crouching: Punisher[]
+    /** generated ladders without highs, for when the main ladder has no mid that fits */
+    standing_mids: Punisher[]
+    crouching_mids: Punisher[]
   }
   /** this character's answers to specific opponent moves (Applay's matchup table) */
   matchups: MatchupAnswer[]

@@ -195,6 +195,11 @@
     "note": "Gehosen (CD 1): hard input, good range, very bad if blocked; Yoshi has no delayed hopkick"
    }
   ],
+  "standing_mids": [
+   {
+    "move": "df+4"
+   }
+  ],
   "crouching": [
    {
     "move": "ws4"

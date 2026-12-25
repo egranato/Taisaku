@@ -117,6 +117,9 @@ export interface PunishInfo {
   grounded: boolean
   /** why this move has its own rule (curated), e.g. her BT power crush */
   ruleNote?: string
+  /** they may go into a stance that ducks highs (Kuma b+1 into HBS): the best
+   *  mids for that case. Only set when the usual pick is a high. */
+  ifStance?: { stance: string; picks: Punisher[] }
   best?: Punisher
   /** equally good picks: every fitting punisher at the best one's speed and
    *  launch status (best first). They differ by note: wallsplat side, heat… */
@@ -222,6 +225,17 @@ function groundedPunishers(main: Main, frames: number, crouching: boolean): Puni
     .slice(0, 4)
 }
 
+/** The best of a ranked list plus its ties: equal picks, though generated ones
+ *  aren't worth listing side by side. */
+function topPicks(fits: Punisher[]): Punisher[] {
+  const best = fits[0]
+  return fits.filter(
+    (p) =>
+      p === best ||
+      (p.source !== 'generated' && p.source !== 'suggested' && p.frames === best.frames && !!p.launch === !!best.launch),
+  )
+}
+
 /** Your punish for a move, picked from your main's ladder. */
 export function punishFor(m: Move, main: Main | null): PunishInfo | null {
   const rule = m.punish_rule
@@ -234,24 +248,27 @@ export function punishFor(m: Move, main: Main | null): PunishInfo | null {
   const grounded = recoversGrounded(m)
   const ruleNote = rule?.note
   if (!main) return { frames, crouching, midsOnly, grounded, ruleNote, picks: [], others: [], conditional: [] }
-  let all = main.data.punishes[crouching ? 'crouching' : 'standing']
-    .filter((p) => p.frames != null && p.frames <= frames && !(midsOnly && p.high) && !(grounded && !p.grounded))
-    .sort(rankPunishers)
+  const inTime = (p: Punisher) => p.frames != null && p.frames <= frames && !(grounded && !p.grounded)
+  const ladder = main.data.punishes[crouching ? 'crouching' : 'standing'].filter(inTime).sort(rankPunishers)
+  // mids from your ladder, else the best one in the movelist (generated)
+  const mids = ladder.filter((p) => !p.high)
+  if (!mids.some((p) => !p.when))
+    mids.push(...main.data.punishes[crouching ? 'crouching_mids' : 'standing_mids'].filter(inTime).sort(rankPunishers).slice(0, 1))
+  let all = midsOnly ? mids : ladder
   if (grounded && !all.some((p) => !p.when)) all = groundedPunishers(main, frames, crouching)
   const fits = all.filter((p) => !p.when)
   const conditional: Punisher[] = []
   for (const p of all) if (p.when && !conditional.some((c) => c.when === p.when)) conditional.push(p)
   const best = fits[0]
-  // ties are equal picks, but generated ones aren't worth listing side by side
-  const picks = best
-    ? fits.filter(
-        (p) =>
-          p === best ||
-          (p.source !== 'generated' && p.source !== 'suggested' && p.frames === best.frames && !!p.launch === !!best.launch),
-      )
-    : []
-  const others = fits.filter((p) => !picks.includes(p)).slice(0, best?.source === 'suggested' ? 3 : 2)
-  return { frames, crouching, midsOnly, grounded, ruleNote, best, picks, others, conditional }
+  let picks = topPicks(fits)
+  const ifStance =
+    rule?.if_stance && picks.some((p) => p.high)
+      ? { stance: rule.if_stance, picks: topPicks(mids.filter((p) => !p.when)) }
+      : undefined
+  // a mid that ties with a high is already shown for the stance case
+  if (ifStance) picks = picks.filter((p) => !ifStance.picks.includes(p))
+  const others = fits.filter((p) => !picks.includes(p) && !ifStance?.picks.includes(p)).slice(0, best?.source === 'suggested' ? 3 : 2)
+  return { frames, crouching, midsOnly, grounded, ruleNote, ifStance, best, picks, others, conditional }
 }
 
 export function punisherDetails(p: Punisher): string {

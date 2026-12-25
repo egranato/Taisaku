@@ -57,6 +57,8 @@ Wins over Applay's ladder for that character and stance (standing / crouching).
 | `note` | Shown next to the punish (wallsplat side, gives heat, range…) |
 | `when` | Only in a stance, e.g. `"NSS"`: shown as "in NSS: …" next to the main pick |
 
+Optional `standing_mids` / `crouching_mids` lists (same format) hold mids to use only when highs whiff and the ladder has no mid that fits, e.g. Yoshimitsu's df+4 at i12. They never show as a normal punish.
+
 ### Applay's data: local only, not in this repo
 
 Applay asked that their work not be redistributed, so we're honoring that as best we can: nothing we used from it is in this repo. [See Applay's original sheet](https://docs.google.com/spreadsheets/d/e/2PACX-1vTsgbCJNSTKajMNlJvQleJOl0eTiEcV-PbeU0obDg1lsSqmz0lTtcD2k6NzfTPt7Db9Ua2dz1o_34Sv/pubhtml).
@@ -111,7 +113,7 @@ They were imported once and are maintained by hand now (the sheet rarely changes
 | `throw_break` | `"1"`, `"2"`, `"1+2"`, `"1 or 2"`, `"unbreakable"` (overrides what Wavu's notes say) |
 | `tip` | General advice shown at the top of "What you can do" |
 | `caveat` | Warning on a move used as an interrupt (Yoshimitsu's flash) |
-| `punish` | `{frames, mids_only, note}`: a punish rule for this move (narrower window, mids only) |
+| `punish` | `{frames, mids_only, if_stance, note}`: a punish rule for this move (narrower window, mids only). `"if_stance": "HBS"`: they can choose to go into a stance that ducks highs, so the site shows the best mid for that case, then the usual punish |
 | `stance_options` | Replaces Wavu's stance transitions for the move |
 
 ## How the site decides things
@@ -121,7 +123,7 @@ They were imported once and are maintained by hand now (the sheet rarely changes
 2. Ladder: your `punishes.json`, else Applay's (local only, see above). Generated entries from frame data fill only the frames neither covers (tagged "generated, unchecked"), and never above a ladder that already has a launcher.
 3. Blocking a low (or a block Wavu says leaves you crouching) uses the crouching ladder.
 4. Ranking among punishers that fit: launchers first, then the slowest, then damage. Ties show side by side with their notes.
-5. **Mids only**: if the move leaves the attacker crouching (recovery ends in FC), punishers that start high are skipped.
+5. **Mids only**: if the move leaves the attacker crouching (recovery ends in FC), punishers that start high are skipped. If no mid on the ladder fits, the site picks the best one from the movelist ("generated, unchecked").
 6. **Grounded**: if the move leaves the attacker lying down (recovery FDFT, FUFA…), only punishers whose first hit hits grounded count. With none on the ladder, the site suggests your moves that hit grounded, adding 2 frames for a crouch cancel (not needed for ws, FC or up inputs) and allowing 8 frames for getting up; tagged "suggested".
 7. A specific answer from `matchups.json` shows first; `"ladder": false` hides the ladder pick.
 

@@ -130,9 +130,14 @@ def auto_ladder(moves, uses_links):
                 out.append(m)
         return out
 
+    # The *_mids ladders skip anything starting high: the fallback when highs
+    # whiff (they recover crouching) and the main ladder has no mid that fits.
     ladders = {}
-    for stance, crouching in (("standing", False), ("crouching", True)):
+    for stance, crouching, mids in (("standing", False, False), ("crouching", True, False),
+                                    ("standing_mids", False, True), ("crouching_mids", True, True)):
         cands, rungs, last = pool(crouching), [], None
+        if mids:
+            cands = [m for m in cands if m["levels"] and (m["levels"][0].get("level") or "").lower() in ("m", "sm")]
         for n in LADDER_FRAMES:
             eff = lambda m: m["startup_first"]["first"] + input_frames(m["command"])
             fits = [m for m in cands if eff(m) <= n]
@@ -324,6 +329,9 @@ def main():
             base = (resolve(cur[st], moves, "curated", uses_links) if cur.get(st)
                     else resolve(app.get(st, []), moves, "applay", uses_links))
             punishes[st] = merge_ladder(base, resolve(generated[st], moves, "generated", uses_links))
+            mids = f"{st}_mids"
+            punishes[mids] = merge_ladder(resolve(cur.get(mids, []), moves, "curated", uses_links),
+                                          resolve(generated[mids], moves, "generated", uses_links))
 
         # Curated per-move warnings, e.g. Yoshimitsu flash's tiny hitbox.
         curated = {canon(k): v for k, v in curated_notes.get(c["slug"], {}).items()}
