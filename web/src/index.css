@@ -120,8 +120,7 @@ textarea { width: 100%; resize: vertical; }
 .topbar {
   min-height: var(--topbar-h);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--gap);
-  padding: 8px 20px; background: rgba(10, 15, 31, 0.75); border-bottom: 1px solid var(--edge);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  padding: 8px 20px; background: rgb(10, 15, 31); border-bottom: 1px solid var(--edge);
   position: sticky; top: 0; z-index: 10;
 }
 .brand {
