@@ -1,6 +1,6 @@
 import { ChevronDown, Search, SlidersHorizontal } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { CharTabs, Loading, MoveTable, Portrait } from '../components'
 import type { Move } from '../data'
 import { useChar, useIndex, useMain } from '../hooks'
@@ -168,8 +168,9 @@ export default function Character() {
           <div className="filter-group">
             <span className="filter-label">Stances</span>
             {data.stances.map((s) => (
-              <Chip key={s} param="stance" value={s} label={s} />
+              <Chip key={s} param="stance" value={s} label={data.stance_names[s] ? `${s} (${data.stance_names[s]})` : s} />
             ))}
+            <Link to={`/${data.slug}/learn#stances`}>How to get into each</Link>
           </div>
         )}
         {filtered && (

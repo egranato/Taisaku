@@ -155,11 +155,18 @@ textarea { width: 100%; resize: vertical; }
 .topbar .brand { justify-self: start; }
 .topnav { justify-self: end; display: flex; gap: 16px; }
 
+/* cut corners, top right and bottom left: set --cut for the size */
+.portrait, .portrait-frame, .page-head::before, .page-head::after, .move-head::before, .move-head::after,
+.char-card::before, .char-card::after {
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+
 /* portraits: cropped toward the face with object-position */
-.portrait { object-fit: cover; object-position: 50% 12%; border-radius: var(--radius); background: var(--raised); display: inline-block; }
-.portrait-sm { width: 32px; height: 32px; }
+.portrait { object-fit: cover; object-position: 50% 12%; background: var(--raised); display: inline-block; }
+.portrait-sm { --cut: 7px; width: 32px; height: 32px; }
 .portrait-md { width: 100%; aspect-ratio: 1; }
-.portrait-lg { width: 96px; height: 96px; }
+.portrait-lg { --cut: 16px; width: 96px; height: 96px; }
+.portrait-frame { --cut: 17px; display: inline-flex; flex: none; padding: 2px; background: #3a4562; }
 
 .page { max-width: 1200px; margin: 0 auto; padding: 24px 20px 48px; display: flex; flex-direction: column; gap: 20px; }
 .page > * { margin-top: 0; margin-bottom: 0; }
@@ -171,14 +178,20 @@ textarea { width: 100%; resize: vertical; }
   padding: 20px 22px;
 }
 .page-head, .move-head {
-  display: flex; gap: 20px; align-items: center;
+  --cut: 26px;
+  position: relative; isolation: isolate; display: flex; gap: 20px; align-items: center;
+  background: none; border-color: transparent; border-radius: 0; box-shadow: none;
+}
+/* outline, then the panel on top of it */
+.page-head::before, .move-head::before { content: ''; position: absolute; inset: -1px; z-index: -2; background: var(--line); }
+.page-head::after, .move-head::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
   background:
     radial-gradient(500px 200px at 0% 0%, rgba(217, 188, 74, 0.12), transparent 70%),
     radial-gradient(600px 240px at 100% 100%, rgba(163, 180, 230, 0.10), transparent 70%),
     linear-gradient(180deg, var(--panel-top), var(--panel));
 }
 .page-head h1 { margin: 0 0 10px; font-size: 2.2em; }
-.page-head .portrait-lg { border-radius: 14px; box-shadow: 0 0 0 1px var(--edge), 0 10px 30px -10px rgba(0, 0, 0, 0.8); }
 
 /* tabs: a sunken track with a raised active tab */
 .tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--well); border-radius: 12px; box-shadow: var(--sink); }
@@ -187,16 +200,43 @@ textarea { width: 100%; resize: vertical; }
 .tab-short { display: none; }
 .tabs a.active { color: var(--text); font-weight: 700; background: linear-gradient(180deg, #252e46, #1b2237); box-shadow: var(--raise-sm); }
 
-/* character grid */
-.char-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: var(--gap); }
+/* character grid: tall panels with two cut corners and a slanted name plate.
+   The shape is clipped on the layers inside the link, not the link itself,
+   so the focus outline and hover glow aren't cut off. */
+.char-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 16px 14px; }
 .char-card {
-  display: flex; flex-direction: column; gap: 8px; padding: 8px; text-decoration: none; color: var(--text-2);
-  background: linear-gradient(180deg, var(--panel-top), var(--panel)); border: 1px solid var(--edge);
-  border-radius: 14px; box-shadow: var(--raise); transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+  --cut: 22px;
+  --edge-color: #3a4562;
+  position: relative; isolation: isolate; display: block; aspect-ratio: 3 / 4; container-type: inline-size;
+  text-decoration: none; color: var(--text); transition: transform 0.12s, filter 0.15s;
 }
-.char-card .portrait { border-radius: 10px; }
-.char-card:hover { color: var(--gold); border-color: var(--gold-deep); transform: translateY(-2px); box-shadow: var(--raise), var(--glow-gold); }
-.char-name { text-align: center; font-size: 0.9em; }
+/* outline, then the panel on top of it */
+.char-card::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--edge-color); transition: background 0.15s; }
+.char-card::after {
+  content: ''; position: absolute; inset: 2px; z-index: -1;
+  background:
+    linear-gradient(115deg, transparent 54%, rgba(163, 180, 230, 0.13) 54% 72%, transparent 72%),
+    linear-gradient(180deg, #202a45, var(--well));
+}
+.char-card .portrait {
+  position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); aspect-ratio: auto;
+  object-position: 50% 0; background: none;
+}
+.char-name {
+  position: absolute; left: 2px; right: 2px; bottom: 2px; padding: 24% 6px 7px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, calc(var(--cut) - 1px) 100%, 0 calc(100% - var(--cut) + 1px));
+  background: linear-gradient(172deg, transparent 38%, var(--gold-deep) 38.5% 41%, rgba(6, 10, 21, 0.9) 41.5%);
+  text-align: center; text-transform: uppercase; font-style: italic; font-weight: 800; line-height: 1.1; white-space: nowrap;
+  font-size: clamp(0.75rem, 11.5cqi, 1.1rem);
+}
+/* your main, first in the list */
+.char-card.is-main { --edge-color: var(--gold); color: var(--gold-hover); }
+.char-card:hover, .char-card:focus-visible { --edge-color: var(--gold); color: var(--gold-hover); }
+.char-card:hover { transform: translateY(-3px); filter: drop-shadow(0 0 10px rgba(217, 188, 74, 0.4)); }
+@media (max-width: 700px) {
+  .char-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+  .char-card { --cut: 16px; }
+}
 
 /* filters */
 .filters { padding: 0; }
@@ -348,14 +388,17 @@ textarea { width: 100%; resize: vertical; }
 
 @media (max-width: 700px) {
   .page { padding: 12px 10px 32px; gap: 14px; }
-  .page > section, .page-head { padding: 14px; border-radius: 14px; }
+  .page > section, .page-head { padding: 14px; }
+  .page > section { border-radius: 14px; }
+  .page-head, .move-head { --cut: 18px; }
   .filters > summary { padding: 12px 14px; }
   .filters-body { padding: 12px 14px 14px; }
   .page-head h1 { font-size: 1.7em; }
   .filter-group { min-width: 0; }
   .filter-label { min-width: 100%; }
   .moves .c-todo { width: auto; }
-  .page-head .portrait-lg { width: 64px; height: 64px; }
+  .page-head .portrait-lg { --cut: 11px; width: 64px; height: 64px; }
+  .portrait-frame { --cut: 12px; }
   .main-picker-label { display: none; }
   /* top bar: the picker takes what's left and shrinks, never the buttons */
   .topbar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding: 8px 12px; }
@@ -418,7 +461,7 @@ textarea { width: 100%; resize: vertical; }
 }
 .steps li > svg { color: var(--gold); margin-top: 3px; }
 .steps strong { color: var(--text); }
-#send { scroll-margin-top: calc(var(--topbar-h) + 16px); }
+#send, #stances, .stance-list > li { scroll-margin-top: calc(var(--topbar-h) + 16px); }
 
 @media (max-width: 700px) {
   .suggest { right: 12px; bottom: 12px; }
@@ -427,3 +470,35 @@ textarea { width: 100%; resize: vertical; }
   .steps li > svg { display: none; }
 }
 .suggest-alt { color: var(--text-2); font-size: 0.92em; }
+
+/* Learn: what each stance is and how to get into it */
+.stance-list, .stance-entry, .stance-via { list-style: none; margin: 0; padding: 0; }
+.stance-list > li { display: grid; grid-template-columns: minmax(170px, 1fr) 3fr; gap: 6px 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+.stance-name { display: flex; flex-direction: column; gap: 2px; color: var(--text-2); }
+.stance-name strong { color: var(--gold); font-size: 1.1em; }
+.stance-how { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.stance-entry { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 1.1em; }
+.stance-how summary { cursor: pointer; color: var(--text-2); }
+.stance-via { padding: 6px 0 2px 16px; line-height: 1.7; }
+@media (max-width: 700px) {
+  .stance-list > li { grid-template-columns: 1fr; }
+}
+
+/* clips: a small play button by the input, the video pops up over the page */
+.clip-button {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; margin-left: 8px; vertical-align: middle;
+  border-radius: 7px; color: var(--muted);
+}
+.clip-button:hover, .clip-button[aria-expanded='true'] { color: var(--gold); border-color: var(--gold-deep); }
+.clip-button.has-label { display: inline-flex; align-items: center; gap: 6px; width: auto; height: auto; padding: 5px 12px; margin: 0; color: var(--text); }
+.clip-popup {
+  position: fixed; z-index: 50; overflow: hidden; pointer-events: none;
+  background: var(--panel); border: 1px solid var(--gold-deep); border-radius: 10px; box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.9);
+}
+.clip-popup.pinned { pointer-events: auto; }
+.clip-popup video, .clip-failed { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--well); }
+.clip-failed { margin: 0; display: grid; place-items: center; color: var(--muted); }
+.clip-caption { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; font-size: 0.9em; }
+@media (pointer: coarse) {
+  .clip-button:not(.has-label) { width: 34px; height: 34px; }
+}

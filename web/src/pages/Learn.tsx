@@ -1,8 +1,63 @@
-import { Link, useParams } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { CharTabs, Loading, MatchupText, Portrait } from '../components'
 import { useChar, useIndex } from '../hooks'
-import { fastestAttack, groundedHits, groundedMoves, moveHref, ordinal } from '../logic'
+import { fastestAttack, groundedHits, groundedMoves, inputWords, moveHref, ordinal } from '../logic'
 import { SITE_NAME, usePageMeta } from '../seo'
+import type { StanceInfo } from '../data'
+
+/** One stance: its code and name, how to get in, and which moves lead there. */
+function StanceRow({ s, char }: { s: StanceInfo; char: string }) {
+  return (
+    <li id={`stance-${s.code}`}>
+      <div className="stance-name">
+        <strong>{s.code}</strong>
+        {s.name && <span>{s.name}</span>}
+        {s.kind && <span className="muted">{s.kind === 'install' ? 'power-up' : 'throw position'}</span>}
+      </div>
+      <div className="stance-how">
+        {s.entry.length > 0 && (
+          <ul className="stance-entry">
+            {s.entry.map((e) => (
+              <li key={e.input}>
+                {e.slug ? (
+                  <Link to={moveHref(char, { slug: e.slug })} className="input">{e.input}</Link>
+                ) : (
+                  <span className="input">{e.input}</span>
+                )}
+                {e.note && <span className="muted"> {e.note}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+        {s.note && <div>{s.note}</div>}
+        {!s.entry.length && !s.note && !s.via.length && <div className="muted">Entry not listed yet.</div>}
+        {s.via.length > 0 && (
+          <details open={!s.entry.length && s.via.length <= 6}>
+            <summary>
+              {s.entry.length ? 'Also from' : 'From'} {s.via.length} {s.via.length === 1 ? 'move' : 'moves'}
+            </summary>
+            <ul className="stance-via">
+              {s.via.map((v) => (
+                <li key={v.slug}>
+                  <Link to={moveHref(char, v)} className="input">{v.command}</Link>{' '}
+                  <span className="muted">
+                    {v.text ?? [v.input ? `then ${inputWords(v.input)}` : 'automatic', v.on && `on ${v.on}`].filter(Boolean).join(' ')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {s.moves > 0 && (
+          <Link to={`/${char}?stance=${s.code}`}>
+            {s.moves} {s.moves === 1 ? 'move' : 'moves'} from {s.code}
+          </Link>
+        )}
+      </div>
+    </li>
+  )
+}
 
 /** Playing this character: punish ladder, answers to specific moves, moves that hit grounded. */
 export default function Learn() {
@@ -14,6 +69,13 @@ export default function Learn() {
     data &&
       `Playing ${data.character} in Tekken 8: punish ladder (standing and crouching), answers to specific opponent moves, and every move that hits grounded.`,
   )
+
+  // the movelist links to /<char>/learn#stances
+  const { hash } = useLocation()
+  const loaded = data?.slug
+  useEffect(() => {
+    if (hash && loaded) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' })
+  }, [hash, loaded])
 
   if (!data) return <Loading error={error} />
   const me = { data, fastest: fastestAttack(data) }
@@ -60,6 +122,20 @@ export default function Learn() {
           </div>
         ))}
       </section>
+
+      {data.stance_guide.length > 0 && (
+        <section id="stances">
+          <h2>Stances</h2>
+          <p className="muted">
+            What the codes in {data.character}'s movelist mean, and how to get into each one. Inputs are from Wavu Wiki.
+          </p>
+          <ul className="stance-list">
+            {data.stance_guide.map((s) => (
+              <StanceRow key={s.code} s={s} char={data.slug} />
+            ))}
+          </ul>
+        </section>
+      )}
 
       {me.data.matchups.length > 0 && (<>
       <section>

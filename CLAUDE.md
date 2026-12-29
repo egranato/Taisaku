@@ -19,7 +19,7 @@ cd web && npx tsc -b && npm run build          # type check, build, prerender
 ## Layout
 
 - `scripts/`: pipeline (sync_wavu, normalize, build_web_data), review_notes (notes people send in), tk.py (CLI, older punish logic), export_notes_for_site. import_applay.py is local only (gitignored).
-- `data/curated/`: hand-edited, committed. punishes.json (user's ladders, win), matchups.json + matchup_situations.json (the user's own answers to specific opponent moves, per main), notes.json (per-move step/duck/throw_break/tip/caveat/punish/stance_options). Formats are in README.
+- `data/curated/`: hand-edited, committed. punishes.json (user's ladders, win), matchups.json + matchup_situations.json (the user's own answers to specific opponent moves, per main), notes.json (per-move step/duck/throw_break/tip/caveat/punish/stance_options), stances.json (what each stance code is and its entry inputs, shown on Learn). Formats are in README.
 - `web/src/`: data.ts (types), logic.ts (all rules: punish ranking, mids-only, grounded, crouch cancel, reaction, counters, answer parsing), components.tsx (WhatToDo, MoveTable, Frames), store.ts (localStorage notes + answers + share export), seo.ts (titles, SITE_NAME, CONTACT_EMAIL), pages/.
 - `web/scripts/prerender.mjs`: static HTML per character + sitemap after vite build. Titles mirror seo.ts.
 

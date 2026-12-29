@@ -10,9 +10,11 @@ curated per-move caveats from data/curated/notes.json, and matchup-specific
 answers (data/curated/matchups.json, imported from Applay's sheet).
 Personal notes are never included; the site keeps those in the browser.
 """
+import hashlib
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 NORM = ROOT / "data" / "normalized"
@@ -54,6 +56,97 @@ def adv(a):
     if not a:
         return None
     return {k: a[k] for k in ("text", "min", "max", "flags", "stance", "after") if a.get(k) not in (None, [], False)}
+
+
+# ---------------------------------------------------------------- clips
+
+# Listed on Wavu but never uploaded (all others checked 2026-12-29).
+MISSING_CLIPS = {"File:t8-p2-fahkumram-db+4"}
+
+
+def clip_path(name):
+    """'File:t8-p2-clive-1,1.mp4' -> '2/20/T8-p2-clive-1%2C1.mp4', where MediaWiki
+    keeps it under /w/images/ (folders come from the name's md5)."""
+    if name in MISSING_CLIPS:
+        return None
+    n = re.sub(r"^File:", "", name or "").strip().replace(" ", "_")
+    if not n:
+        return None
+    if not n.lower().endswith(".mp4"):
+        n += ".mp4"  # a few of Wavu's entries leave it off
+    n = n[0].upper() + n[1:]
+    h = hashlib.md5(n.encode("utf-8")).hexdigest()
+    return f"{h[0]}/{h[:2]}/{quote(n, safe='')}"
+
+
+def add_clips(exported):
+    """Each move's own clip, else the shortest string that starts with it
+    (Shaheen 1 -> 1,2,2): clip = {src, of?}."""
+    own = {m["id"]: clip_path(m.pop("video", None)) for m in exported}
+    for m in exported:
+        if own[m["id"]]:
+            m["clip"] = {"src": own[m["id"]]}
+            continue
+        cmd = m["command"]
+        if not re.search(r"[1-4]\*?$", cmd):
+            continue  # "f,n" is a movement, not the start of the attack f,n,4
+        longer = [x for x in exported if own[x["id"]] and x["command"].startswith(cmd + ",")]
+        if longer:
+            x = min(longer, key=lambda x: len(x["command"]))
+            m["clip"] = {"src": own[x["id"]], "of": x["command"]}
+
+
+# ---------------------------------------------------------------- stances
+
+def stance_guide(slug, curated, codes, names, exported):
+    """What each stance code means and how to get into it: direct inputs from
+    data/curated/stances.json, then every other move that goes there."""
+    by_cmd = {}
+    for m in exported:
+        by_cmd[slugify_input(m["command"])] = m
+        by_cmd.setdefault(canon(m["command"]), m)
+    out = []
+    # WS on Steve is the ordinary while-standing prefix written in caps
+    for code in list(curated) + [c for c in codes if c not in curated and c != "WS"]:
+        cur = curated.get(code)
+        if cur is None:
+            print(f"  stances: {slug} {code} has no entry in stances.json")
+            cur = {}
+        entry = []
+        for x in cur.get("entry", []):
+            x = {"input": x} if isinstance(x, str) else x
+            m = by_cmd.get(slugify_input(x["input"])) or by_cmd.get(canon(x["input"]))
+            if not m:
+                print(f"  stances: {slug} {code}: no move {x['input']}")
+            entry.append({k: v for k, v in {"input": x.get("as") or x["input"], "slug": m and m["slug"],
+                                            "note": x.get("note")}.items() if v})
+        direct = {e.get("slug") for e in entry}
+        gain = re.compile(rf"\b(?:gain|grants)\s+{code}\b", re.I)
+        via = []
+        for m in exported:
+            if m["slug"] in direct or code in (m.get("states") or []):
+                continue
+            opt = next((o for o in m.get("stance_options") or [] if o["stance"] == code), None)
+            gained = next((n for n in m.get("notes") or [] if gain.search(n)), None)
+            if not opt and not gained:
+                continue
+            v = {"command": m["command"], "slug": m["slug"]}
+            if opt:
+                how = (opt.get("input") or "").replace("held input ", "")
+                if how and not re.fullmatch(r"[1-4udfbnUDFB+,_~]+(?: or [1-4udfbnUDFB+,_~]+)*", how):
+                    v["text"] = opt.get("text")  # not an input ("wall", "+10"): show Wavu's note
+                elif how:
+                    v["input"] = how
+                if opt.get("on"):
+                    v["on"] = opt["on"]
+            else:
+                v["text"] = gained
+            via.append({k: x for k, x in v.items() if x})
+        out.append({k: v for k, v in {
+            "code": code, "name": cur.get("name") or names.get(code) or ("Back turned" if code == "BT" else None), "kind": cur.get("kind"),
+            "note": cur.get("note"), "entry": entry, "via": via,
+            "moves": sum(code in (m.get("states") or []) for m in exported)}.items() if v is not None})
+    return out
 
 
 # ---------------------------------------------------------------- punish ladders
@@ -305,6 +398,7 @@ def main():
     if (CURATED / "applay_punishes.json").exists():
         applay_punishes = json.loads((CURATED / "applay_punishes.json").read_text(encoding="utf-8"))
     curated_notes = {}
+    stances_curated = json.loads((CURATED / "stances.json").read_text(encoding="utf-8"))
     if (CURATED / "notes.json").exists():
         curated_notes = json.loads((CURATED / "notes.json").read_text(encoding="utf-8"))
 
@@ -380,9 +474,13 @@ def main():
                 rest = [o for o in e.get("stance_options", []) if o["stance"] != opt["stance"]]
                 e["stance_options"] = rest + [{**opt, "curated": True}]
             exported.append(e)
+        add_clips(exported)
+        stance_info = stances_curated.get(c["slug"], {})
+        names = {**c.get("stance_names", {}), **{k: v["name"] for k, v in stance_info.items() if v.get("name")}}
         out = {
             "character": c["character"], "slug": c["slug"], "stances": c["stances"],
-            "stance_names": c.get("stance_names", {}),
+            "stance_names": names,
+            "stance_guide": stance_guide(c["slug"], stance_info, list(names) + c["stances"], names, exported),
             "snapshot": doc["snapshot"],
             "punishes": punishes,
             "matchups": matchups_by_main.get(c["slug"], []),

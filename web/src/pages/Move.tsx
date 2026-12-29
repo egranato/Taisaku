@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link as LinkIcon } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
+import { ClipButton } from '../ClipButton'
 import { Frames, Loading, Portrait, StanceOptions, StatusButtons, WhatToDo } from '../components'
 import { videoUrl, type Move as MoveT } from '../data'
 import { useChar, useIndex, useMain } from '../hooks'
@@ -223,6 +224,7 @@ export default function Move() {
             <span aria-hidden="true">⚠</span> {m.caveat}
           </p>
         )}
+        <ClipButton m={m} label="Watch" />
         <CopyLink mainSlug={mainSlug} />
       </header>
 

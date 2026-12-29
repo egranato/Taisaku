@@ -116,6 +116,19 @@ They were imported once and are maintained by hand now (the sheet rarely changes
 | `punish` | `{frames, mids_only, if_stance, note}`: a punish rule for this move (narrower window, mids only). `"if_stance": "HBS"`: they can choose to go into a stance that ducks highs, so the site shows the best mid for that case, then the usual punish |
 | `stance_options` | Replaces Wavu's stance transitions for the move |
 
+### `stances.json`: what each stance is and how to get into it
+
+```json
+"anna": {"HAM": {"entry": ["f+3"]},
+         "ROLL": {"name": "Forward Roll", "entry": [{"input": "CJM.df", "note": "From CJM"}]}}
+```
+
+Shown on the Learn page, in this order. `entry` is the direct inputs (each links to its move; `as` shows a different input than the move's id). `name` overrides Wavu's, `note` is one line for the reader, and `kind` is `"install"` (a power-up, not a position) or `"throw"` (a position in a throw chain). Other moves that lead into the stance are added by the build from Wavu's notes. The build prints any stance code that isn't in here and any input that doesn't match a move.
+
+### Clips
+
+The play button by each input opens Wavu's clip for the move, or the shortest longer string that starts with it (labelled "shown in 1,2,2"). The build stores each clip's path (`clip` in the character JSON). They play from wavu.wiki and load only on hover or click; to serve a copy instead, keep the same folders and set `VITE_CLIP_BASE`.
+
 ## How the site decides things
 
 **Your punish** (pick a main at the top of the page):

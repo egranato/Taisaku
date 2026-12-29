@@ -64,6 +64,8 @@ export interface Move {
   properties?: string[]
   transitions?: string[]
   stance_options?: StanceOption[]
+  /** short video; of = the longer string it was taken from, when the move has none of its own */
+  clip?: { src: string; of?: string }
   throw_break?: string
   counters?: Counter[]
   notes?: string[]
@@ -122,12 +124,28 @@ export interface Punisher {
   source: 'curated' | 'applay' | 'generated' | 'suggested'
 }
 
+/** A stance code explained: what it's called and how to get into it */
+export interface StanceInfo {
+  code: string
+  name?: string
+  /** install = a power-up you gain, not a position; throw = a position in a throw chain */
+  kind?: 'install' | 'throw'
+  note?: string
+  /** direct inputs (data/curated/stances.json) */
+  entry: { input: string; slug?: string; note?: string }[]
+  /** other moves that go there; no input = automatic. text = Wavu's note when it isn't a plain input */
+  via: { command: string; slug: string; input?: string; on?: string; text?: string }[]
+  /** how many moves are done from it */
+  moves: number
+}
+
 export interface CharData {
   character: string
   slug: string
   stances: string[]
   /** code -> name from Wavu, e.g. KIN -> Kincho */
   stance_names: Record<string, string>
+  stance_guide: StanceInfo[]
   snapshot: string
   punishes: {
     standing: Punisher[]
@@ -189,6 +207,11 @@ export function loadChar(slug: string): Promise<CharData> {
   }
   return p
 }
+
+/** Where the clips are served from. Paths match Wavu's, so a copy can be hosted by changing this. */
+const CLIP_BASE = import.meta.env.VITE_CLIP_BASE ?? 'https://wavu.wiki/w/images/'
+
+export const clipUrl = (src: string) => CLIP_BASE + src
 
 export function portraitUrl(c: CharSummary | undefined): string | undefined {
   return c?.portrait ? `/portraits/${c.portrait}` : undefined

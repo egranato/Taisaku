@@ -1,0 +1,242 @@
+{
+ "alisa": {
+  "DES": {"entry": ["d+1+2", {"input": "H.d+1+2", "note": "In Heat, faster"}]},
+  "SBT": {"entry": ["f+3+4"]},
+  "DBT": {"entry": [{"input": "H.f+1+4", "note": "In Heat"}, {"input": "DES.f+3", "note": "From DES"}]},
+  "BKP": {"entry": ["db+1"]},
+  "CLK": {"name": "Clockwork", "entry": ["ws3"], "note": "B cancels it."}
+ },
+ "anna": {
+  "HAM": {"entry": ["f+3"]},
+  "CJM": {"entry": ["b+3"], "note": "Parries lows."},
+  "TOM": {"entry": [], "note": "No direct input: only from other moves."},
+  "ROLL": {"name": "Forward Roll", "entry": [{"input": "CJM.df", "note": "From CJM"}]}
+ },
+ "armor-king": {
+  "BAD": {"entry": ["f+3+4"]},
+  "CD": {"entry": ["f,n,d,df"]},
+  "BT": {"entry": [], "note": "Only from other moves."},
+  "DMD": {"name": "Dark Magma Drive", "kind": "throw", "entry": ["f,n,d,df+1+3"]},
+  "UT": {"name": "Ultimate Tackle", "kind": "throw", "entry": ["hFC.1+2"]},
+  "BM": {"name": "Back Mount", "kind": "throw", "entry": [{"input": "FDFL.db+1+3", "note": "Opponent on the ground"}]}
+ },
+ "asuka": {
+  "DST": {"name": "Destabilizer", "entry": ["f+1+3"]},
+  "NWG": {"name": "Naniwa Gusto", "kind": "install", "entry": []}
+ },
+ "azucena": {
+  "LIB": {"entry": ["f+3+4", {"input": "BT.f+3+4", "note": "From back turned"}, {"input": "H.f+3+4", "note": "In Heat"}]},
+  "BT": {"entry": ["b+3+4"]}
+ },
+ "bob": {
+  "BAL": {"entry": ["f+3+4"]},
+  "CD": {"entry": ["f,n,d,df"]}
+ },
+ "bryan": {
+  "SNE": {"kind": "install", "entry": ["1+3+4"], "note": "Also gained by activating Heat. In Heat, Snake Eyes moves use Heat instead."},
+  "SLS": {"entry": ["qcf"]},
+  "SWA": {"entry": ["d,db,b"]}
+ },
+ "claudio": {
+  "STB": {"kind": "install", "entry": [], "note": "Also available during Heat."}
+ },
+ "clive": {
+  "PHX": {"entry": ["f+4"]},
+  "GAR": {"entry": ["uf"]},
+  "WOL": {"entry": ["3+4"]},
+  "ZAN": {"kind": "install", "entry": [], "note": "A gauge that powers up 1+4. It fills by landing certain moves."}
+ },
+ "devil-jin": {
+  "WGS": {"entry": ["f,n,d,df"]},
+  "FLY": {"entry": ["3+4", {"input": "FUFT.u+3+4", "note": "Lying face up, feet toward them"}]},
+  "MCR": {"entry": ["f+3"]}
+ },
+ "dragunov": {
+  "SNK": {"entry": [{"input": "SNK", "as": "qcf"}]},
+  "PGR": {"entry": ["3+4"]}
+ },
+ "eddy": {
+  "HSP": {"entry": ["f+1+2", "b+1+2"]},
+  "RLX": {"entry": ["d+3+4", "b,ub"]},
+  "MD": {"kind": "install", "entry": [], "note": "Gained by landing certain moves or activating Heat. It has two levels and lasts until the end of the round."}
+ },
+ "fahkumram": {
+  "RAM": {"name": "Rama Stance", "entry": [], "note": "Only from other moves."},
+  "GRF": {"name": "Garuda Force", "kind": "install", "entry": [], "note": "Its moves are also available during Heat."}
+ },
+ "feng": {
+  "STC": {"entry": ["f+3+4"]},
+  "KNP": {"entry": ["b+3+4"]},
+  "CD": {"entry": ["qcf"]},
+  "BT": {"entry": ["b+3~4"]}
+ },
+ "heihachi": {
+  "RAI": {"entry": ["f+3+4"]},
+  "FUJ": {"entry": ["d+1+2"]},
+  "CD": {"entry": ["f,n,d,df"]},
+  "WAR": {"kind": "install", "entry": ["1+4"], "note": "Once per match, and needs an Ultimate Count of 3."}
+ },
+ "hwoarang": {
+  "RFF": {"entry": ["3+4"]},
+  "LFS": {"entry": ["f+3"]},
+  "RFS": {"entry": ["f,n,4", {"input": "RFF.f+4", "note": "From RFF"}]},
+  "CD": {"entry": ["f,n,d,df"]},
+  "BT": {"entry": ["1+2"]}
+ },
+ "jack-8": {
+  "GMH": {"entry": ["3+4"]},
+  "GMC": {"kind": "install", "entry": [{"input": "3+4", "note": "Timed with their attack, or absorbing one"}]},
+  "SIT": {"entry": ["d+3+4"]}
+ },
+ "jin": {
+  "ZEN": {"entry": [{"input": "f+3+4", "note": "Forward"}, {"input": "b+3+4", "note": "Backward"}]},
+  "CD": {"entry": ["f,n,d,df"]},
+  "DVS": {"name": "Devil Step", "entry": [], "note": "Heat only, from other moves."}
+ },
+ "jun": {
+  "IZU": {"entry": [], "note": "Only from other moves."},
+  "GEN": {"entry": ["f+3+4"]},
+  "MIA": {"entry": ["b+1+2"]}
+ },
+ "kazuya": {
+  "DVK": {"kind": "install", "entry": [], "note": "Available during Heat."},
+  "CD": {"name": "Wind God Step", "entry": ["f,n,d,DF"]}
+ },
+ "king": {
+  "JGS": {"entry": ["3+4", "b+3+4"]},
+  "JGR": {"entry": ["f+3+4"]},
+  "CD": {"entry": ["f,n,d,df"]},
+  "BT": {"entry": [], "note": "Only from other moves."},
+  "DHH": {"name": "Double Heel Hold", "kind": "throw", "entry": ["AIR.d+1+3_2+4"]},
+  "PD": {"name": "Pile Driver", "kind": "throw", "entry": ["qcf+1"]}
+ },
+ "kuma": {
+  "HBS": {"entry": ["3+4"]},
+  "SIT": {"name": "Bear Sit", "entry": ["d+3+4"]},
+  "ROL": {"entry": ["hFC.1+2", {"input": "HBS.f,f", "note": "From HBS"}, {"input": "SIT.f", "note": "From SIT"}]}
+ },
+ "kunimitsu": {
+  "KAT": {"entry": ["1+2"]},
+  "SET": {"entry": ["f+3"]},
+  "MUS": {"name": "Musasabi", "entry": ["uf+3+4"]},
+  "BT": {"entry": ["b+3+4"]}
+ },
+ "lars": {
+  "DEN": {"entry": ["f+3"]},
+  "SEN": {"entry": [{"input": "DEN.n,F", "note": "From DEN"}]},
+  "LEN": {"entry": [{"input": "SEN.D", "note": "From SEN"}]}
+ },
+ "law": {
+  "DSS": {"entry": ["d+1+2"]}
+ },
+ "lee": {
+  "HMS": {"entry": ["3+4", "ub,b"]},
+  "MS": {"entry": ["f,n"]}
+ },
+ "leo": {
+  "KNK": {"name": "Jin Ji Du Li", "entry": ["b+3+4"]},
+  "BOK": {"name": "Fo Bu", "entry": ["d+1+2"]},
+  "CD": {"name": "Jin Bu", "entry": ["d,df,f"]},
+  "LTG": {"name": "Lightning Glare", "kind": "install", "entry": [{"input": "1+2+3+4", "note": "Ki Charge"}], "note": "Also gained by activating Heat. In Heat, its moves use Heat instead."}
+ },
+ "leroy": {
+  "HRM": {"entry": ["3+4"]}
+ },
+ "lidia": {
+  "HRS": {"entry": ["f+3+4"]},
+  "CAT": {"entry": ["b+3+4"]},
+  "WLF": {"entry": [{"input": "CAT.F", "note": "From CAT"}, {"input": "HRS.F", "note": "From HRS"}]},
+  "HAE": {"entry": [{"input": "H.CAT.U", "note": "From CAT"}, {"input": "H.HRS.U", "note": "From HRS"}, {"input": "H.WLF.U", "note": "From WLF"}], "note": "Heat only."}
+ },
+ "lili": {
+  "DEW": {"entry": ["qcf"]},
+  "RAB": {"entry": ["b+3"]},
+  "BT": {"entry": ["b+3+4"]}
+ },
+ "miary-zo": {
+  "MOR": {"entry": ["f+3"]},
+  "BAO": {"entry": ["3+4"]},
+  "WAL": {"entry": [{"input": "b+3+4", "note": "Needs to touch a wall"}, {"input": "H.b+3+4", "note": "In Heat, no wall needed"}]}
+ },
+ "nina": {
+  "CD": {"name": "Ducking Step", "entry": ["qcf"]},
+  "SWA": {"name": "Sway", "entry": ["qcb"]},
+  "CHD": {"name": "Crab Hold", "kind": "throw", "entry": ["f+1+3"]},
+  "BHS": {"name": "Backhand Slap", "kind": "throw", "entry": ["f+2+4"]},
+  "STB": {"name": "Shoulder Through Buster", "kind": "throw", "entry": ["2+4,2"]},
+  "HHD": {"name": "Heel Hold", "kind": "throw", "entry": ["CHD.2"]},
+  "ABK": {"name": "Arm Break", "kind": "throw", "entry": ["BHS.1", "BTR.1"]},
+  "TSS": {"name": "Stomach Lock", "kind": "throw", "entry": ["BHS.2"]},
+  "NTM": {"name": "Twisted Nightmare", "kind": "throw", "entry": ["BTR.2"]},
+  "BTR": {"name": "Betrayer", "kind": "throw", "entry": ["qcb,B+1+3"]}
+ },
+ "panda": {
+  "HBS": {"entry": ["3+4"]},
+  "SIT": {"entry": ["d+3+4"]},
+  "ROL": {"entry": ["hFC.1+2", {"input": "HBS.f,f", "note": "From HBS"}, {"input": "SIT.f", "note": "From SIT"}]}
+ },
+ "paul": {
+  "SWA": {"name": "Sway", "entry": ["b+3+4", "d,db,b"]},
+  "CS": {"name": "Cormorant Step", "entry": ["f+3+4", "d,df,f"]},
+  "DPD": {"name": "Deep Dive", "entry": ["df+3+4", {"input": "CD.df", "note": "From crouch dash"}]},
+  "CD": {"name": "Crouch Dash", "entry": ["d,df"]}
+ },
+ "raven": {
+  "SZN": {"entry": ["3+4", "UB,b"]},
+  "CD": {"name": "Shadow Sprint", "entry": ["qcf"]},
+  "BT": {"entry": ["b+3+4"]}
+ },
+ "reina": {
+  "WGS": {"entry": ["df+3"]},
+  "SEN": {"entry": ["f+3"]},
+  "UNS": {"entry": ["b+3", "d+3", "u+3"]},
+  "WRA": {"entry": ["d+1+2"]},
+  "SSH": {"entry": [], "note": "Only from other moves."},
+  "WDS": {"entry": ["f,n"]}
+ },
+ "roger-jr": {
+  "ROC": {"entry": ["b+3"]},
+  "AST": {"entry": [{"input": "f+1+3", "note": "Throw"}]},
+  "BOB": {"entry": [], "note": "Heat only, from other moves."}
+ },
+ "shaheen": {
+  "SNK": {"entry": ["df+3+4"]}
+ },
+ "steve": {
+  "LWV": {"entry": ["3"]},
+  "RWV": {"entry": ["4"]},
+  "DCK": {"entry": ["f+3_4"]},
+  "EXD": {"entry": [{"input": "DCK.f+3_4", "note": "From DCK"}, {"input": "H.df+3+4", "note": "In Heat"}]},
+  "SWY": {"entry": ["b+3_4"]},
+  "ALB": {"entry": ["3+4"]},
+  "PAB": {"entry": ["f+3+4"]},
+  "FLK": {"entry": ["b+3+4"]},
+  "LNH": {"entry": ["ub+3"]},
+  "TFA": {"name": "Two-Faced", "kind": "throw", "entry": [{"input": "H.EXD.1+3", "note": "In Heat, from EXD"}]}
+ },
+ "victor": {
+  "IAI": {"entry": ["3+4"]},
+  "PRF": {"entry": ["f+3"]}
+ },
+ "xiaoyu": {
+  "BT": {"entry": ["b+3+4"]},
+  "HYP": {"entry": ["db+1+2"]},
+  "AOP": {"entry": ["d+1+2"]}
+ },
+ "yoshimitsu": {
+  "KIN": {"entry": ["1+2"]},
+  "MED": {"entry": ["3+4"]},
+  "FLE": {"entry": ["d+1+2"]},
+  "IND": {"entry": ["d+3+4"]},
+  "NSS": {"entry": ["b+1+2"]},
+  "DGF": {"entry": ["u+1+2"]},
+  "BDS": {"name": "Bad Stomach", "entry": ["DB+1+2"]},
+  "WFL": {"name": "Flea Step", "entry": [{"input": "FLE.f", "note": "From FLE"}]}
+ },
+ "zafina": {
+  "SCR": {"entry": ["3+4"]},
+  "TRT": {"entry": ["d+1+2"]},
+  "MNT": {"entry": ["d+3+4"]},
+  "ORB": {"kind": "install", "entry": []}
+ }
+}

@@ -20,6 +20,7 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react'
+import { ClipButton } from './ClipButton'
 import { portraitUrl, type CharSummary, type Move, type Punisher } from './data'
 import { useIndex, useMain } from './hooks'
 import {
@@ -64,7 +65,9 @@ export const APP_NAME = SITE_NAME
 export function Portrait({ c, size = 'sm' }: { c?: CharSummary; size?: 'sm' | 'md' | 'lg' }) {
   const src = portraitUrl(c)
   if (!src) return <span className={`portrait portrait-${size} portrait-empty`} />
-  return <img className={`portrait portrait-${size}`} src={src} alt="" loading="lazy" />
+  const img = <img className={`portrait portrait-${size}`} src={src} alt="" loading="lazy" />
+  // the large one gets an outline that follows the cut corners
+  return size === 'lg' ? <span className="portrait-frame">{img}</span> : img
 }
 
 /** Top of every page: pick your main. Saved in this browser. */
@@ -677,6 +680,7 @@ export function MoveTable({
                 <Link to={href} className="input">
                   {m.command}
                 </Link>
+                <ClipButton m={m} />
                 {m.name && <div className="move-name">{m.name}</div>}
                 <NoteBadges moveId={m.id} main={main?.data.slug ?? null} />
               </td>
