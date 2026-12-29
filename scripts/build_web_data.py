@@ -112,6 +112,8 @@ def stance_guide(slug, curated, codes, names, exported):
         if cur is None:
             print(f"  stances: {slug} {code} has no entry in stances.json")
             cur = {}
+        if cur.get("kind") == "throw":
+            continue  # a position in a throw chain, not a stance: only its name is used
         entry = []
         for x in cur.get("entry", []):
             x = {"input": x} if isinstance(x, str) else x

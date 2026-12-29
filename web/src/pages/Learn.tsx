@@ -13,7 +13,7 @@ function StanceRow({ s, char }: { s: StanceInfo; char: string }) {
       <div className="stance-name">
         <strong>{s.code}</strong>
         {s.name && <span>{s.name}</span>}
-        {s.kind && <span className="muted">{s.kind === 'install' ? 'power-up' : 'throw position'}</span>}
+        {s.kind && <span className="muted">power-up</span>}
       </div>
       <div className="stance-how">
         {s.entry.length > 0 && (

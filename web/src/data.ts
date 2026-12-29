@@ -128,8 +128,8 @@ export interface Punisher {
 export interface StanceInfo {
   code: string
   name?: string
-  /** install = a power-up you gain, not a position; throw = a position in a throw chain */
-  kind?: 'install' | 'throw'
+  /** a power-up you gain, not a position */
+  kind?: 'install'
   note?: string
   /** direct inputs (data/curated/stances.json) */
   entry: { input: string; slug?: string; note?: string }[]

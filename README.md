@@ -123,7 +123,7 @@ They were imported once and are maintained by hand now (the sheet rarely changes
          "ROLL": {"name": "Forward Roll", "entry": [{"input": "CJM.df", "note": "From CJM"}]}}
 ```
 
-Shown on the Learn page, in this order. `entry` is the direct inputs (each links to its move; `as` shows a different input than the move's id). `name` overrides Wavu's, `note` is one line for the reader, and `kind` is `"install"` (a power-up, not a position) or `"throw"` (a position in a throw chain). Other moves that lead into the stance are added by the build from Wavu's notes. The build prints any stance code that isn't in here and any input that doesn't match a move.
+Shown on the Learn page, in this order. `entry` is the direct inputs (each links to its move; `as` shows a different input than the move's id). `name` overrides Wavu's, `note` is one line for the reader, and `kind` is `"install"` (a power-up, not a position) or `"throw"` (a position in a throw chain: left out of the section, only its name is used). Other moves that lead into the stance are added by the build from Wavu's notes. The build prints any stance code that isn't in here and any input that doesn't match a move.
 
 ### Clips
 
